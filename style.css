@@ -1,0 +1,826 @@
+/* ==========================================
+   1. الإعدادات والأنماط التأسيسية & التخصيص
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #7000ff 0%, #00ffff 100%);
+    --bg-dark: #0a0915; /* خلفية داكنة غامضة وفخمة */
+    --card-dark: #121026; /* خلفية الكروت الفاخرة */
+    --text-light: #f1f0f8;
+    --text-muted: #9e9bb6;
+    --neon-blue: #00ffff;
+    --neon-purple: #7000ff;
+    --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* تنسيق شريط التمرير الجانبي للمتصفح */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--neon-purple), var(--neon-blue));
+    border-radius: 10px;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    overflow-x: hidden;
+    line-height: 1.8;
+    position: relative;
+}
+
+/* إضافة كرات ضوئية متحركة في الخلفية العامة للموقع */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: var(--neon-purple);
+    filter: blur(150px);
+    opacity: 0.15;
+    z-index: -1;
+    pointer-events: none;
+    animation: pulseGlow 10s ease-in-out infinite alternate;
+}
+
+body::before {
+    top: 15%;
+    left: 10%;
+}
+
+body::after {
+    bottom: 20%;
+    right: 5%;
+    background: var(--neon-blue);
+    animation-delay: 3s;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.3) translate(50px, 50px); }
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ==========================================
+   2. شاشة التحميل التفاعلية Preloader
+   ========================================== */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-dark);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.6s ease;
+}
+
+.loader-inner {
+    text-align: center;
+}
+
+.glow-ring {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(255, 255, 255, 0.03);
+    border-top: 4px solid var(--neon-blue);
+    border-bottom: 4px solid var(--neon-purple);
+    border-radius: 50%;
+    animation: spin 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+    margin: 0 auto 20px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2), inset 0 0 10px rgba(112, 0, 255, 0.2);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ==========================================
+   3. العناصر العلوية (Header & Nav)
+   ========================================== */
+#scroll-bar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary-gradient);
+    width: 0%;
+    z-index: 2000;
+    box-shadow: 0 0 10px var(--neon-blue);
+}
+
+header {
+    background-color: rgba(10, 9, 21, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: var(--transition);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: var(--transition);
+}
+
+.logo:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 8px var(--neon-blue));
+}
+
+.logo span {
+    color: var(--text-light);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul li a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    position: relative;
+    padding: 8px 0;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--primary-gradient);
+    transition: var(--transition);
+}
+
+nav ul li a:hover, nav ul li a.active {
+    color: var(--text-light);
+}
+
+nav ul li a:hover::after, nav ul li a.active::after {
+    width: 100%;
+}
+
+/* زر القائمة الذكي */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.menu-toggle .bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-light);
+    border-radius: 5px;
+    transition: var(--transition);
+}
+
+/* ==========================================
+   4. قسم الواجهة الرئيسية (Hero Section)
+   ========================================== */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 100px;
+    position: relative;
+    background: radial-gradient(circle at 80% 20%, rgba(112, 0, 255, 0.12), transparent 50%);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.marketing-badge {
+    background: rgba(112, 0, 255, 0.12);
+    border: 1px solid rgba(112, 0, 255, 0.4);
+    color: var(--text-light);
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 25px;
+    box-shadow: 0 0 15px rgba(112, 0, 255, 0.1);
+    animation: pulseBadge 2s infinite alternate;
+}
+
+@keyframes pulseBadge {
+    0% { border-color: rgba(112, 0, 255, 0.4); box-shadow: 0 0 5px rgba(112, 0, 255, 0.1); }
+    100% { border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0, 255, 255, 0.3); }
+}
+
+.hero-text h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+.typing-wrapper {
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: var(--neon-blue);
+    min-height: 40px;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+.hero-text p {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 35px;
+    max-width: 580px;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 14px 30px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-gradient {
+    background: var(--primary-gradient);
+    color: #050409;
+}
+
+.btn-gradient:hover {
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+    transform: translateY(-5px) scale(1.02);
+}
+
+.btn-dark {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-light);
+}
+
+.btn-dark:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: var(--neon-blue);
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
+}
+
+/* إطار وحركة الصورة التفاعلية الحديثة 3D */
+.image-box {
+    position: relative;
+    width: 340px;
+    height: 340px;
+    margin: 0 auto;
+    border-radius: 30px;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    transition: var(--transition);
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 30px;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    z-index: 2;
+    transition: var(--transition);
+}
+
+.overlay-gradient {
+    position: absolute;
+    inset: -8px;
+    background: var(--primary-gradient);
+    border-radius: 36px;
+    z-index: 1;
+    opacity: 0.5;
+    filter: blur(20px);
+    transition: var(--transition);
+}
+
+/* حركات تحويم ثلاثية الأبعاد على كرت الصورة */
+.image-box:hover {
+    transform: rotateY(-10deg) rotateX(10deg);
+}
+
+.image-box:hover .profile-img {
+    border-color: var(--neon-blue);
+    box-shadow: 0 20px 40px rgba(0, 255, 255, 0.2);
+}
+
+.image-box:hover .overlay-gradient {
+    opacity: 0.85;
+    inset: -12px;
+    filter: blur(25px);
+}
+
+/* الأوسمة العائمة */
+.floating-badge {
+    position: absolute;
+    background-color: rgba(18, 16, 38, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 12px 20px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 3;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: var(--transition);
+}
+
+.floating-badge i {
+    color: var(--neon-blue);
+    font-size: 1.1rem;
+}
+
+.fb-1 {
+    top: 25px;
+    left: -45px;
+    animation: float1 4.5s ease-in-out infinite;
+}
+
+.fb-2 {
+    bottom: 35px;
+    right: -45px;
+    animation: float2 4.5s ease-in-out infinite 1.5s;
+}
+
+@keyframes float1 {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(-2deg); }
+}
+
+@keyframes float2 {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(15px) rotate(2deg); }
+}
+
+/* ==========================================
+   5. الأقسام وعناوينها الأساسية
+   ========================================== */
+section {
+    padding: 120px 0;
+    position: relative;
+}
+
+.header-center {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.sec-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.sec-desc {
+    color: var(--text-muted);
+    margin-top: 12px;
+    font-size: 1.1rem;
+}
+
+.title-underline {
+    width: 70px;
+    height: 4px;
+    background: var(--primary-gradient);
+    margin: 18px auto 0;
+    border-radius: 10px;
+    box-shadow: 0 0 10px var(--neon-blue);
+}
+
+/* ==========================================
+   6. قسم نبذة عني (About)
+   ========================================== */
+.about-section {
+    background-color: var(--bg-dark);
+}
+
+.about-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+.about-text-card {
+    background-color: var(--card-dark);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 45px;
+    border-radius: 24px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.about-text-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    border: 1px solid transparent;
+    background: var(--primary-gradient) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.about-text-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(112, 0, 255, 0.1);
+}
+
+.about-text-card:hover::after {
+    opacity: 1;
+}
+
+.about-text-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: var(--neon-blue);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.goals-list {
+    list-style: none;
+}
+
+.goals-list li {
+    margin-bottom: 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: var(--transition);
+}
+
+.goals-list li:hover {
+    transform: translateX(-5px);
+    color: var(--neon-blue);
+}
+
+.goals-list li i {
+    color: var(--neon-blue);
+    font-size: 1.1rem;
+}
+
+/* ==========================================
+   7. قسم قنوات التسويق الرقمي (Channels)
+   ========================================== */
+.channels-section {
+    background-color: #06050f;
+}
+
+.channels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.channel-card {
+    background-color: var(--card-dark);
+    padding: 45px 35px;
+    border-radius: 24px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* انيميشن خط التوهج العلوي للكرت */
+.channel-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--primary-gradient);
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.channel-card:hover {
+    transform: translateY(-12px);
+    border-color: rgba(0, 255, 255, 0.15);
+    box-shadow: 0 20px 45px rgba(0, 255, 255, 0.08);
+}
+
+.channel-card:hover::before {
+    opacity: 1;
+}
+
+.card-icon {
+    font-size: 3rem;
+    color: var(--neon-blue);
+    margin-bottom: 25px;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+.channel-card:hover .card-icon {
+    transform: scale(1.2) rotate(8deg);
+    filter: drop-shadow(0 0 10px var(--neon-blue));
+}
+
+.channel-card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.channel-card p {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   8. قسم الاستراتيجيات (Strategies)
+   ========================================== */
+.strategies-section {
+    background-color: var(--bg-dark);
+}
+
+.strategies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+}
+
+.strat-box {
+    background: linear-gradient(180deg, var(--card-dark) 0%, rgba(18, 16, 38, 0.2) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 40px;
+    border-radius: 24px;
+    transition: var(--transition);
+    position: relative;
+}
+
+.strat-box:hover {
+    border-color: rgba(112, 0, 255, 0.3);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(112, 0, 255, 0.08);
+}
+
+.strat-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.strat-header i {
+    font-size: 2.2rem;
+    color: var(--neon-purple);
+    transition: var(--transition);
+}
+
+.strat-box:hover .strat-header i {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 8px var(--neon-purple));
+}
+
+.strat-header h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.strat-box p {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+}
+
+/* ==========================================
+   9. قسم تواصل معي (Contact)
+   ========================================== */
+.contact-section {
+    background-color: #06050f;
+}
+
+.contact-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 50px;
+}
+
+.contact-card {
+    background-color: var(--card-dark);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 24px;
+    padding: 45px 35px;
+    min-width: 300px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.contact-card:hover {
+    border-color: var(--neon-blue);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 255, 255, 0.1);
+}
+
+.c-icon {
+    font-size: 2.8rem;
+    color: var(--neon-blue);
+    margin-bottom: 20px;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+.contact-card:hover .c-icon {
+    transform: translateY(-5px) scale(1.1);
+    filter: drop-shadow(0 0 10px var(--neon-blue));
+}
+
+.contact-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+}
+
+.contact-card p a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.contact-card p a:hover {
+    color: var(--neon-blue);
+}
+
+/* ==========================================
+   10. التذييل والأنيميشن التفاعلي
+   ========================================== */
+footer {
+    background-color: #04030a;
+    padding: 35px 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+footer strong {
+    color: var(--text-light);
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* تأثير الظهور الأنيق للمحتويات عند تحريك الصفحة */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(50px) scale(0.98);
+    transition: opacity 1.2s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                transform 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.scroll-reveal.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* ==========================================
+   11. شاشات الجوال والأجهزة اللوحية (Responsive)
+   ========================================== */
+@media (max-width: 991px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+    }
+    .hero-image-container {
+        order: -1;
+    }
+    .hero-text p {
+        margin: 0 auto 35px;
+    }
+    .hero-btns {
+        justify-content: center;
+    }
+    .image-box {
+        width: 280px;
+        height: 280px;
+    }
+    .fb-1 {
+        left: -20px;
+    }
+    .fb-2 {
+        right: -20px;
+    }
+    .about-content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+    }
+    nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        height: 100vh;
+        background-color: var(--card-dark);
+        z-index: 1500;
+        transition: var(--transition);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-left: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    nav.active {
+        right: 0;
+        box-shadow: -20px 0 40px rgba(0,0,0,0.8);
+    }
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+    .hero-text h1 {
+        font-size: 2.5rem;
+    }
+    .sec-title {
+        font-size: 2rem;
+    }
+}
